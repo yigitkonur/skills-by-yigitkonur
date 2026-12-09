@@ -31,7 +31,7 @@ def run_eval(task: dict, tools: list) -> dict:
     while True:
         response = client.messages.create(
             model="claude-sonnet-4-20250514",
-            system="You are testing MCP tools. Think step by step before each tool call.",
+            system="You are testing MCP tools.",
             tools=tools,
             messages=messages
         )
@@ -63,7 +63,7 @@ def run_eval(task: dict, tools: list) -> dict:
 - Time to completion
 - Whether the model chose the right tool on the first try
 
-**Pro tip -- CoT before tool calls:** Include reasoning/feedback blocks in the system prompt before any tool-call block to trigger chain-of-thought. This surfaces the model's decision-making and helps you spot tool selection confusion.
+**Pro tip -- see why a tool was chosen:** Turn on thinking summaries (`thinking={"type": "adaptive", "display": "summarized"}`) and read the thinking block that comes before each tool call. It shows where the model hesitated between tools, without a prompt line that asks it to write its reasoning out.
 
 **Pro tip -- auto-refactoring:** Feed the full evaluation transcript back to Claude and ask it to suggest description tweaks, parameter clarifications, and schema fixes based on where the model struggled.
 
